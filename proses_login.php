@@ -3,9 +3,9 @@ require_once "koneksi.php";
 session_start();
 
 $username =  trim($_POST['username']);
-$password = $_POST['password'];
+$password = password_hash($_POST['password'], PASSWORD_DEFAULT);
 
-$query = "SELECT id, username, password, nama_lengkap FROM users WHERE username = ?";
+$query = "SELECT id_user, username, password, nama_lengkap FROM users WHERE username = ?";
 $stmt = mysqli_prepare($koneksi, $query);
 mysqli_stmt_bind_param($stmt, "s", $username);
 mysqli_stmt_execute($stmt);
