@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Dec 11, 2026 at 04:21 AM
+-- Generation Time: Dec 16, 2026 at 05:02 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -36,6 +36,17 @@ CREATE TABLE `detail_penyewaan` (
   `subtotal` decimal(12,2) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `detail_penyewaan`
+--
+
+INSERT INTO `detail_penyewaan` (`id_detail`, `id_penyewaan`, `id_kendaraan`, `lama_sewa`, `harga_per_hari`, `subtotal`) VALUES
+(1, 1, 1, 2, 100000.00, 200000.00),
+(2, 2, 2, 2, 150000.00, 300000.00),
+(3, 3, 3, 3, 350000.00, 1050000.00),
+(4, 4, 4, 2, 300000.00, 600000.00),
+(5, 5, 5, 2, 500000.00, 1000000.00);
+
 -- --------------------------------------------------------
 
 --
@@ -51,6 +62,17 @@ CREATE TABLE `kendaraan` (
   `status` enum('Tersedia','Disewa') DEFAULT 'Tersedia'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `kendaraan`
+--
+
+INSERT INTO `kendaraan` (`id_kendaraan`, `nama_kendaraan`, `jenis`, `nomor_polisi`, `harga_sewa`, `status`) VALUES
+(1, 'Honda Beat', 'Motor', 'H 1234 AB', 100000.00, 'Tersedia'),
+(2, 'Yamaha NMAX', 'Motor', 'H 2345 BC', 150000.00, 'Tersedia'),
+(3, 'Toyota Avanza', 'Mobil', 'H 3456 CD', 350000.00, 'Tersedia'),
+(4, 'Honda Brio', 'Mobil', 'H 4567 DE', 300000.00, 'Tersedia'),
+(5, 'Toyota Innova', 'Mobil', 'H 5678 EF', 500000.00, 'Tersedia');
+
 -- --------------------------------------------------------
 
 --
@@ -64,6 +86,22 @@ CREATE TABLE `pelanggan` (
   `alamat` text DEFAULT NULL,
   `no_identitas` varchar(30) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `pelanggan`
+--
+
+INSERT INTO `pelanggan` (`id_pelanggan`, `nama_pelanggan`, `no_telepon`, `alamat`, `no_identitas`) VALUES
+(1, 'Andi Pratama', '081234567801', 'Semarang', 'ID-DUMMY-001'),
+(2, 'Budi Santoso', '081234567802', 'Ungaran', 'ID-DUMMY-002'),
+(3, 'Citra Lestari', '081234567803', 'Purwokerto', 'ID-DUMMY-003'),
+(4, 'Dimas Saputra', '081234567804', 'Salatiga', 'ID-DUMMY-004'),
+(5, 'Eka Wulandari', '081234567805', 'Kendal', 'ID-DUMMY-005'),
+(6, 'Andi Pratama', '081234567801', 'Semarang', 'ID-001'),
+(7, 'Budi Santoso', '081234567802', 'Ungaran', 'ID-002'),
+(8, 'Citra Lestari', '081234567803', 'Purwokerto', 'ID-003'),
+(9, 'Dimas Saputra', '081234567804', 'Salatiga', 'ID-004'),
+(10, 'Eka Wulandari', '081234567805', 'Kendal', 'ID-005');
 
 -- --------------------------------------------------------
 
@@ -80,6 +118,17 @@ CREATE TABLE `pembayaran` (
   `status_pembayaran` enum('Belum Lunas','Lunas') DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `pembayaran`
+--
+
+INSERT INTO `pembayaran` (`id_pembayaran`, `id_penyewaan`, `tanggal_bayar`, `metode_pembayaran`, `jumlah_bayar`, `status_pembayaran`) VALUES
+(1, 1, '2026-11-03', 'Transfer Bank', 200000.00, 'Lunas'),
+(2, 2, '2026-11-07', 'Tunai', 300000.00, 'Lunas'),
+(3, 3, '2026-11-13', 'QRIS', 1050000.00, 'Lunas'),
+(4, 4, '2026-11-17', 'Transfer Bank', 600000.00, 'Lunas'),
+(5, 5, '2026-11-22', 'Tunai', 1000000.00, 'Lunas');
+
 -- --------------------------------------------------------
 
 --
@@ -95,6 +144,17 @@ CREATE TABLE `penyewaan` (
   `status_penyewaan` enum('Berjalan','Selesai','Dibatalkan') DEFAULT 'Berjalan'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `penyewaan`
+--
+
+INSERT INTO `penyewaan` (`id_penyewaan`, `id_pelanggan`, `tanggal_penyewaan`, `tanggal_pengembalian`, `total_biaya`, `status_penyewaan`) VALUES
+(1, 1, '2026-11-01', '2026-11-03', 200000.00, 'Selesai'),
+(2, 2, '2026-11-05', '2026-11-07', 300000.00, 'Selesai'),
+(3, 3, '2026-11-10', '2026-11-13', 1050000.00, 'Selesai'),
+(4, 4, '2026-11-15', '2026-11-17', 600000.00, 'Selesai'),
+(5, 5, '2026-11-20', '2026-11-22', 1000000.00, 'Selesai');
+
 -- --------------------------------------------------------
 
 --
@@ -107,6 +167,13 @@ CREATE TABLE `users` (
   `password` varchar(255) DEFAULT NULL,
   `nama_lengkap` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `users`
+--
+
+INSERT INTO `users` (`id_user`, `username`, `password`, `nama_lengkap`) VALUES
+(1, 'admin', '$2y$10$j0aaoSPmVAq4YItiE8hLn.yRakEg1TsK3mcDA.JFEWz5HN8ZxxdSW', 'Administrator');
 
 --
 -- Indexes for dumped tables
@@ -163,37 +230,37 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `detail_penyewaan`
 --
 ALTER TABLE `detail_penyewaan`
-  MODIFY `id_detail` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_detail` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `kendaraan`
 --
 ALTER TABLE `kendaraan`
-  MODIFY `id_kendaraan` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_kendaraan` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `pelanggan`
 --
 ALTER TABLE `pelanggan`
-  MODIFY `id_pelanggan` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_pelanggan` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `pembayaran`
 --
 ALTER TABLE `pembayaran`
-  MODIFY `id_pembayaran` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_pembayaran` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `penyewaan`
 --
 ALTER TABLE `penyewaan`
-  MODIFY `id_penyewaan` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_penyewaan` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id_user` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_user` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- Constraints for dumped tables
