@@ -1,7 +1,7 @@
 <?php
 session_start();
-require_once "koneksi.php";
-require_once "auth.php";
+require_once "../koneksi.php";
+require_once "../auth.php";
 
 $versi_server = mysqli_get_server_info($koneksi);
 
