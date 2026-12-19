@@ -5,7 +5,7 @@ session_start();
 $username =  trim($_POST['username']);
 $password = $_POST['password'];
 
-$query = "SELECT id_user, username, password, nama_lengkap FROM users WHERE username = ?";
+$query = "SELECT id_user, username, password, nama_lengkap, role FROM users WHERE username = ?";
 $stmt = mysqli_prepare($koneksi, $query);
 mysqli_stmt_bind_param($stmt, "s", $username);
 mysqli_stmt_execute($stmt);
@@ -19,6 +19,7 @@ if ($user && password_verify($password, $user['password'])) {
     $_SESSION['user_id'] = $user['id_user'];
     $_SESSION['username'] = $user['username'];
     $_SESSION['nama_lengkap'] = $user['nama_lengkap'];
+    $_SESSION['role'] = $user['role'];
 
     header("Location: index.php");
     exit();
