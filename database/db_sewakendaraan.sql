@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Dec 16, 2026 at 05:02 PM
+-- Generation Time: Dec 19, 2026 at 06:33 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -84,7 +84,7 @@ CREATE TABLE `pelanggan` (
   `nama_pelanggan` varchar(100) DEFAULT NULL,
   `no_telepon` varchar(20) DEFAULT NULL,
   `alamat` text DEFAULT NULL,
-  `no_identitas` varchar(30) DEFAULT NULL
+  `no_identitas` varchar(30) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -92,16 +92,16 @@ CREATE TABLE `pelanggan` (
 --
 
 INSERT INTO `pelanggan` (`id_pelanggan`, `nama_pelanggan`, `no_telepon`, `alamat`, `no_identitas`) VALUES
-(1, 'Andi Pratama', '081234567801', 'Semarang', 'ID-DUMMY-001'),
-(2, 'Budi Santoso', '081234567802', 'Ungaran', 'ID-DUMMY-002'),
-(3, 'Citra Lestari', '081234567803', 'Purwokerto', 'ID-DUMMY-003'),
-(4, 'Dimas Saputra', '081234567804', 'Salatiga', 'ID-DUMMY-004'),
-(5, 'Eka Wulandari', '081234567805', 'Kendal', 'ID-DUMMY-005'),
-(6, 'Andi Pratama', '081234567801', 'Semarang', 'ID-001'),
-(7, 'Budi Santoso', '081234567802', 'Ungaran', 'ID-002'),
-(8, 'Citra Lestari', '081234567803', 'Purwokerto', 'ID-003'),
-(9, 'Dimas Saputra', '081234567804', 'Salatiga', 'ID-004'),
-(10, 'Eka Wulandari', '081234567805', 'Kendal', 'ID-005');
+(1, 'Andi Pratama', '081234567801', 'Semarang', '330010'),
+(2, 'Budi Santoso', '081234567802', 'Ungaran', '330009'),
+(3, 'Citra Lestari', '081234567803', 'Purwokerto', '330008'),
+(4, 'Dimas Saputra', '081234567804', 'Salatiga', '330007'),
+(5, 'Eka Wulandari', '081234567805', 'Kendal', '330006'),
+(6, 'Andi Pratama', '081234567801', 'Semarang', '330005'),
+(7, 'Budi Santoso', '081234567802', 'Ungaran', '330004'),
+(8, 'Citra Lestari', '081234567803', 'Purwokerto', '330003'),
+(9, 'Dimas Saputra', '081234567804', 'Salatiga', '330002'),
+(10, 'Eka Wulandari', '081234567805', 'Kendal', '330001');
 
 -- --------------------------------------------------------
 
@@ -165,15 +165,20 @@ CREATE TABLE `users` (
   `id_user` int(11) NOT NULL,
   `username` varchar(50) DEFAULT NULL,
   `password` varchar(255) DEFAULT NULL,
-  `nama_lengkap` varchar(100) NOT NULL
+  `nama_lengkap` varchar(100) NOT NULL,
+  `role` enum('admin','owner') NOT NULL DEFAULT 'admin'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`id_user`, `username`, `password`, `nama_lengkap`) VALUES
-(1, 'admin', '$2y$10$j0aaoSPmVAq4YItiE8hLn.yRakEg1TsK3mcDA.JFEWz5HN8ZxxdSW', 'Administrator');
+INSERT INTO `users` (`id_user`, `username`, `password`, `nama_lengkap`, `role`) VALUES
+(1, 'admin', '$2y$10$j0aaoSPmVAq4YItiE8hLn.yRakEg1TsK3mcDA.JFEWz5HN8ZxxdSW', 'Administrator', 'admin'),
+(2, 'amanda', '$2y$10$3bSa/naTyBRtweB.c8FhS.6htxYbVZ1MquF.RYB1xkfDmvhlXudFC', 'Amanda Lisa Asriningsih', 'admin'),
+(3, 'mei', '$2y$10$EOXosxxDjY1rJozerSDh.u4hReDlRvZVaOfchCHzsEOTJFVsAuf6u', 'Mei Andriani', 'admin'),
+(4, 'queen', '$2y$10$nRRZ9jPAJD0Y9a.5RsJ0rerL54MuVuSNSI.4A6cVKqy407w8jvnYm', 'Queen Freshtyana', 'admin'),
+(5, 'kukuh', '$2y$10$9r.rZawIf9nEMSW6MV20AOtNs1zK9xmHz/dGQZ2Z/UnJln426nGv2', 'Kukuh Muhammad', 'owner');
 
 --
 -- Indexes for dumped tables
@@ -260,7 +265,7 @@ ALTER TABLE `penyewaan`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id_user` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id_user` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- Constraints for dumped tables
