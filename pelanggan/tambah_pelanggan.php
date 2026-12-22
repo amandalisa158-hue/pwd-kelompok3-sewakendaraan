@@ -21,17 +21,17 @@ $status = isset($_GET["status"]) ? $_GET["status"] : "";
     </a><br><br>
 
     <form action="proses_tambah_pelanggan.php" method="POST">
-        <label for="nama_pelanggan">Nama Pelanggan</label>
-        <input type="text" id="nama_pelanggan" name="nama_pelanggan" required>
+        <label for="nama_pelanggan">Nama Pelanggan</label><br>
+        <input type="text" id="nama_pelanggan" name="nama_pelanggan" required><br><br>
 
-        <label for="no_identitas">No. Identitas</label>
-        <input type="text" id="no_identitas" name="no_identitas" required>
+        <label for="no_identitas">No. Identitas</label><br>
+        <input type="text" id="no_identitas" name="no_identitas" required><br><br>
 
-        <label for="no_telepon">No. Telepon</label>
-        <input type="tel" id="no_telepon" name="no_telepon" required>
+        <label for="no_telepon">No. Telepon</label><br>
+        <input type="tel" id="no_telepon" name="no_telepon" required><br><br>
 
-        <label for="alamat">Alamat</label>
-        <textarea name="alamat" id="alamat" rows="4" required></textarea>
+        <label for="alamat">Alamat</label><br>
+        <textarea name="alamat" id="alamat" rows="4" required></textarea><br><br>
 
         <button type="submit">Simpan</button>
     </form>
