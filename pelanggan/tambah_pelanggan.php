@@ -1,5 +1,7 @@
 <?php
 require_once "../auth.php";
+require_once "../koneksi.php";
+
 $status = isset($_GET["status"]) ? $_GET["status"] : "";
 ?>
 <!DOCTYPE html>
@@ -17,7 +19,7 @@ $status = isset($_GET["status"]) ? $_GET["status"] : "";
     <?php } ?>
 
     <a href="data_pelanggan.php">
-        <button type="button">Lihat Data Pelanggan</button>
+        <button type="button">Kembali ke Data Pelanggan</button>
     </a><br><br>
 
     <form action="proses_tambah_pelanggan.php" method="POST">

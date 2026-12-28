@@ -24,7 +24,6 @@ if (!$hasil) {
     </style>
 </head>
 <body>
-    <h2>Selamat Datang <?= $_SESSION['nama_lengkap']?> </h2>
     <h2>Data Pelanggan</h2>
 
         <a href="tambah_pelanggan.php">
@@ -63,10 +62,6 @@ if (!$hasil) {
     </table>
     <?php mysqli_free_result($hasil); ?> <br>
 
-    <form action="../logout.php" method="POST" style="display:inline;"
-    onsubmit="return confirm('Yakin ingin logout');">
-        <button type=submit>Logout</button>
-    </form>
 
 </body>
 </html>
