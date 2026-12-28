@@ -25,7 +25,11 @@ $status = isset($_GET["status"]) ? $_GET["status"] : "";
         <input type="text" id="nama_kendaraan" name="nama_kendaraan" required><br><br>
 
         <label for="jenis">Jenis Kendaraan</label><br>
-        <input type="text" id="jenis" name="jenis" required><br><br>
+        <select name="jenis" id="jenis" required>
+            <option value="">-- Pilih Jenis Kendaraan --</option>
+            <option value="mobil">Mobil</option>
+            <option value="motor">Motor</option>
+        </select><br><br>
 
         <label for="nomor_polisi">Nomor Polisi</label><br>
         <input type="text" id="nomor_polisi" name="nomor_polisi" required><br><br>
@@ -35,8 +39,8 @@ $status = isset($_GET["status"]) ? $_GET["status"] : "";
 
         <label for="status">Status</label><br>
         <select id="status" name="status" required>
-            <option value="tersedia">Tersedia</option>
-            <option value="disewa">DiSewa</option>
+            <option value="Tersedia">Tersedia</option>
+            <option value="Disewa">DiSewa</option>
         </select><br><br>
 
         <button type="submit">Simpan</button>
