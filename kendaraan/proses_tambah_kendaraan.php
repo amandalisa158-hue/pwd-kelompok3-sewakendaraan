@@ -51,7 +51,7 @@ if (empty($errors)) {
     if ($stmt) {
         mysqli_stmt_bind_param(
             $stmt,
-            "sssss",
+            "sssds",
             $nama_kendaraan,
             $jenis,
             $nomor_polisi,
