@@ -29,7 +29,6 @@ $jumlah = mysqli_num_rows($hasil);
     </style>
 </head>
 <body>
-    <h2>Selamat Datang <?= $_SESSION['nama_lengkap']; ?></h2>
     <h2>Data Pembayaran</h2>
     <p>Jumlah Data Pembayaran: <?php echo $jumlah; ?></p>
     <a href="tambah_pembayaran.php">
@@ -48,6 +47,7 @@ $jumlah = mysqli_num_rows($hasil);
             <th>Metode</th>
             <th>Jumlah</th>
             <th>Status</th>
+            <th>Aksi</th>
         </tr>
         <?php $no = mysqli_num_rows($hasil); while ($baris = mysqli_fetch_assoc($hasil)) { ?>
             <tr>
@@ -59,6 +59,18 @@ $jumlah = mysqli_num_rows($hasil);
                 <td><?php echo htmlspecialchars($baris["metode_pembayaran"]); ?></td>
                 <td><?php echo htmlspecialchars($baris["jumlah_bayar"]); ?></td>
                 <td><?php echo htmlspecialchars($baris["status_pembayaran"]); ?></td>
+                <td>
+                    <a href="detail_pembayaran.php?id_pembayaran=<?= $baris['id_pembayaran']; ?>">
+                        Detail
+                    </a>
+                    <a href="edit_pembayaran.php?id_pembayaran=<?= $baris['id_pembayaran']; ?>">
+                        Edit
+                    </a>
+                    <form action="hapus_pembayaran.php" method="post" style="display:inline;" onsubmit="return confirm('Yakin ingin menghapus data ini?');">
+                        <input type="hidden" name="id_pembayaran" value="<?= $baris['id_pembayaran']; ?>">
+                        <button type="submit">Hapus</button>
+                    </form>
+                </td>
             </tr>
         <?php } ?>
     </table>
