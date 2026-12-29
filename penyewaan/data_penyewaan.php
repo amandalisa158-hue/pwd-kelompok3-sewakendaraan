@@ -29,6 +29,10 @@ if (!$hasil) {
 </head>
 <body>
     <h1>Data Penyewaan</h1>
+    <?php if (isset($_GET["status"]) && $_GET["status"] === "pengembalian") { ?>
+        <p>Kendaraan berhasil dikembalikan.</p>
+    <?php } ?>
+
     <a href="tambah_penyewaan.php">
         <button type="button">Tambah Penyewaan</button>
     </a>
@@ -67,6 +71,14 @@ if (!$hasil) {
                     <input type="hidden" name="id_penyewaan" value="<?= $baris["id_penyewaan"]; ?>">
                     <button type="submit">Hapus</button>
                 </form>
+
+                <?php if ($baris["status_penyewaan"] === "Berjalan") { ?>
+                <form action="proses_pengembalian.php" method="POST" style="display:inline;"
+                    onsubmit="return confirm('Yakin ingin menyelesaikan penyewaan ini?');">
+                    <input type="hidden" name="id_penyewaan" value="<?= $baris["id_penyewaan"]; ?>">
+                    <button type="submit">Kembalikan</button>
+                </form>
+                <?php } ?>
             </td>
         </tr>
     <?php } ?>
