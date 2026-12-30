@@ -15,14 +15,11 @@ $status = isset($_GET["status"]) ? $_GET["status"] : "";
 <body>
     <h1>Tambah Pembayaran</h1>
     <a href="data_pembayaran.php">
-        <button type="button">Lihat data pembayaran</button>
-    </a><br><br>
-    <a href="../index.php">
-        <button type="button">Kembali</button>
+        <button type="button">Kembali ke data pembayaran</button>
     </a><br><br>
 
     <?php if ($status === "sukses") {?>
-        <p class = "sukses">Data Pembayaran berhasil disimpan.</p>
+        <p class = "sukses">Data Pembayaran berhasil disimpan.</p><br>
     <?php } ?>
 
     <form action="proses_tambah_pembayaran.php" method="post">
@@ -37,9 +34,11 @@ $status = isset($_GET["status"]) ? $_GET["status"] : "";
                                             p.total_biaya 
                                             FROM penyewaan p
                                             JOIN pelanggan pl ON p.id_pelanggan=pl.id_pelanggan
+                                            LEFT JOIN pembayaran b ON p.id_penyewaan=b.id_penyewaan
+                                            WHERE b.id_pembayaran IS NULL
                                             ORDER BY p.id_penyewaan DESC") or die (mysqli_error($koneksi));
-            while ($data = mysqli_fetch_array($query)) {
-                echo "<option value=$data[id_penyewaan]> $data[id_penyewaan] . $data[nama_pelanggan] $data[tanggal_penyewaan] / $data[tanggal_pengembalian] $data[total_biaya]</option>";
+            while ($baris = mysqli_fetch_array($query)) {
+                echo "<option value=$baris[id_penyewaan]> $baris[id_penyewaan] . $baris[nama_pelanggan] $baris[tanggal_penyewaan] / $baris[tanggal_pengembalian] Rp. $baris[total_biaya]</option>";
             }
             ?>
         </select><br><br>
