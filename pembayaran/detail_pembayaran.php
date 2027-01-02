@@ -8,8 +8,16 @@ $pembayaran = null;
 if ($id_pembayaran !== "" && ctype_digit($id_pembayaran)) {
     $id_angka = (int) $id_pembayaran;
 
-    $sql = "SELECT id_pembayaran, id_penyewaan, tanggal_bayar, metode_pembayaran, jumlah_bayar, status_pembayaran "
-        . "FROM pembayaran WHERE id_pembayaran = ?";
+    $sql = "SELECT b.id_pembayaran, 
+                b.id_penyewaan, 
+                b.tanggal_bayar, 
+                b.metode_pembayaran, 
+                b.jumlah_bayar, 
+                b.status_pembayaran,
+                p.total_biaya 
+            FROM pembayaran b 
+            JOIN penyewaan p ON b.id_penyewaan = p.id_penyewaan
+            WHERE b.id_pembayaran = ?";
     $stmt = mysqli_prepare($koneksi, $sql);
 
     if ($stmt) {
@@ -49,16 +57,20 @@ mysqli_close($koneksi);
                 <td>: <?php echo htmlspecialchars($pembayaran["id_penyewaan"]); ?></td>
             </tr>
             <tr>
+                <td>Total Biaya</td>
+                <td>: Rp <?php echo number_format($pembayaran["total_biaya"], 0, ',', '.'); ?></td>
+            </tr>
+            <tr>
                 <td>Tanggal Bayar</td>
-                <td>: <?php echo htmlspecialchars($pembayaran["tanggal_bayar"]); ?></td>
+                <td>: <?php echo htmlspecialchars($pembayaran["tanggal_bayar"] ?? "-"); ?></td>
             </tr>
             <tr>
                 <td>Metode Pembayaran</td>
-                <td>: <?php echo htmlspecialchars($pembayaran["metode_pembayaran"]); ?></td>
+                <td>: <?php echo htmlspecialchars($pembayaran["metode_pembayaran"] ?? "-"); ?></td>
             </tr>
             <tr>
                 <td>Jumlah Bayar</td>
-                <td>: <?php echo htmlspecialchars($pembayaran["jumlah_bayar"]); ?></td>
+                <td>: Rp <?php echo number_format($pembayaran["jumlah_bayar"], 0, ',', '.'); ?></td>
             </tr>
             <tr>
                 <td>Status Pembayaran</td>
