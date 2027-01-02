@@ -33,7 +33,8 @@ $pendapatan = mysqli_fetch_assoc($q_pendapatan);
 </head>
 <body>
     <h1>Laporan Penyewaan</h1>
-    <p>Total pendapatan masuk: Rp.<?php echo $pendapatan['pendapatan']; ?></p>
+    <p>Total pendapatan masuk: Rp <?php echo number_format($pendapatan["pendapatan"], 0, ',', '.'); ?></p>
+    <p><b>Keterangan</b>: Pendapatan dari pembayaran berstatus "Lunas"</p>
     <a href="../index.php">
         <button type="button">Kembali</button>
     </a><br><br>
@@ -51,7 +52,7 @@ $pendapatan = mysqli_fetch_assoc($q_pendapatan);
                 <td><?php echo htmlspecialchars($baris["nama_pelanggan"]); ?></td>
                 <td><?php echo htmlspecialchars($baris["tanggal_penyewaan"]); ?></td>
                 <td><?php echo htmlspecialchars($baris["tanggal_pengembalian"]); ?></td>
-                <td><?php echo htmlspecialchars($baris["total_biaya"]); ?></td>
+                <td>Rp <?php echo number_format($baris["total_biaya"], 0, ',', '.'); ?></td>
             </tr>
         <?php } ?>
     </table>
