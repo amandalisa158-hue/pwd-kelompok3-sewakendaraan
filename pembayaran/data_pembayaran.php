@@ -31,6 +31,7 @@ $jumlah = mysqli_num_rows($hasil);
 <body>
     <h2>Data Pembayaran</h2>
     <p>Jumlah Data Pembayaran: <?php echo $jumlah; ?></p>
+    <p><b>Keterangan</b>: Data pembayaran diurutkan berdasarkan ID pembayaran terbaru ke terlama.</p>
     <a href="tambah_pembayaran.php">
         <button type="button">Tambah Pembayaran</button>
     </a><br><br>
@@ -55,9 +56,9 @@ $jumlah = mysqli_num_rows($hasil);
                 <td><?php echo htmlspecialchars($baris["id_pembayaran"]); ?></td>
                 <td><?php echo htmlspecialchars($baris["id_penyewaan"]); ?></td>
                 <td><?php echo htmlspecialchars($baris["nama_pelanggan"]); ?></td>
-                <td><?php echo htmlspecialchars($baris["tanggal_bayar"]); ?></td>
-                <td><?php echo htmlspecialchars($baris["metode_pembayaran"]); ?></td>
-                <td><?php echo htmlspecialchars($baris["jumlah_bayar"]); ?></td>
+                <td><?php echo htmlspecialchars($baris["tanggal_bayar"] ?? "-"); ?></td>
+                <td><?php echo htmlspecialchars($baris["metode_pembayaran"] ?? "-"); ?></td>
+                <td>Rp <?php echo number_format($baris["jumlah_bayar"], 0, ',', '.'); ?></td>
                 <td><?php echo htmlspecialchars($baris["status_pembayaran"]); ?></td>
                 <td>
                     <a href="detail_pembayaran.php?id_pembayaran=<?= $baris['id_pembayaran']; ?>">
